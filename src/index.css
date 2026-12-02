@@ -1,0 +1,61 @@
+/* src/index.css */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background-color: #000000; /* Sfondo scuro in stile docu */
+  color: #f4f4f4;
+  font-family: 'Monserrat', sans-serif;
+  overflow-x: clip;
+}
+
+.section-container {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+/* Link fluttuante per la mappa */
+.map-link-container {
+  position: fixed;
+  bottom: 2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 50;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-decoration: none;
+  color: white;
+  cursor: pointer;
+}
+
+/* Aggiungi a src/index.css */
+.scene-container {
+  height: 300vh; /* Determina la durata dello scroll per questa scena */
+  position: relative;
+}
+
+.sticky-viewport {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Layering per sovrapposizioni */
+.layer {
+  position: absolute;
+  will-change: transform, opacity; /* Ottimizza le prestazioni di scroll */
+}
+
+/* Assicurati che il contenitore della mappa rimanga invariato */
