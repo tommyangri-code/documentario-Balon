@@ -160,7 +160,7 @@ const rawStoryData: ElementConfig[] = [
     ),
   },
 
-  // --- SCENA 1: DATA "1875" (ENTRA DA SINISTRA) ---
+  // --- SCENA 1: DATA "1856" (ENTRA DA SINISTRA) ---
   {
     id: 5,
     type: 'text',
@@ -184,7 +184,7 @@ const rawStoryData: ElementConfig[] = [
           color: '#e0b868',
         }}
       >
-        1875
+        1856
       </div>
     ),
   },
@@ -221,17 +221,175 @@ const rawStoryData: ElementConfig[] = [
     ),
   },
 
-  // --- SCENA 2: FOTO CHE ENTRA DA DESTRA IN SOVRAPPOSIZIONE ---
+  // --- NUOVA SCENA 2: ENTRATA DA DESTRA IN SOVRAPPOSIZIONE SU SCENA 1 ---
+  {
+    id: 27,
+    type: 'image',
+    src: '/immagini/Scena2.jpeg',
+    scrollTimes: [0.29, 0.39, 0.67, 0.77],
+    x: ['100vw', '0vw', '0vw', '0vw'],
+    y: ['0vh', '0vh', '0vh', '-100vh'],
+    opacity: [1, 1, 1, 1],
+    scale: [1, 1, 1, 1],
+    zIndex: 10,
+    position: {
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '100vh',
+    },
+    width: '100vw',
+    customStyle: {
+      width: '100vw',
+      height: '100vh',
+      maxWidth: 'none',
+      objectFit: 'cover',
+      objectPosition: 'center',
+      filter: 'brightness(0.65) contrast(0.9) saturate(0.8)',
+      boxShadow: '-20px 0 50px rgba(0, 0, 0, 0.75)',
+      willChange: 'transform',
+    },
+  },
+
+  // --- NUOVA SCENA 2: TESTO STORICO (FAUBOURG DE BALON) ---
+  {
+    id: 28,
+    type: 'text',
+    scrollTimes: [0.37, 0.42, 0.67, 0.75],
+    x: ['0vw', '0vw', '0vw', '0vw'],
+    y: ['-8vh', '0vh', '0vh', '-55vh'],
+    opacity: [0, 1, 1, 0],
+    zIndex: 11,
+    position: {
+      top: '16vh',
+      right: '8vw',
+      width: 'clamp(300px, 44vw, 640px)',
+      textAlign: 'right',
+      pointerEvents: 'none',
+    },
+    content: (
+      <p
+        style={{
+          margin: 0,
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: 'clamp(1.1rem, 1.65vw, 1.55rem)',
+          fontWeight: 300,
+          lineHeight: 1.55,
+          letterSpacing: '0.02em',
+          color: '#f4f4f4',
+          borderRight: '3px solid #e0b868',
+          paddingRight: '1.3rem',
+        }}
+      >
+        Una mappa francese risalente al 1706 chiama già la
+        zona{' '}
+        <span
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: 'italic',
+            fontWeight: 600,
+            color: '#e0b868',
+          }}
+        >
+          Faubourg de Balon
+        </span>
+        , decenni prima dei fratelli{' '}
+        <span
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: 'italic',
+          }}
+        >
+          Montgolfier
+        </span>
+        ,
+      </p>
+    ),
+  },
+
+  // --- NUOVA SCENA 2: SECONDA FRASE (PALLONE ELASTICO — IN BASSO A SX) ---
+  {
+    id: 29,
+    type: 'text',
+    scrollTimes: [0.50, 0.54, 0.67, 0.75],
+    x: ['0vw', '0vw', '0vw', '0vw'],
+    y: ['7vh', '0vh', '0vh', '-55vh'],
+    opacity: [0, 1, 1, 0],
+    zIndex: 11,
+    position: {
+      bottom: '16vh',
+      left: '8vw',
+      width: 'clamp(280px, 40vw, 580px)',
+      textAlign: 'left',
+      pointerEvents: 'none',
+    },
+    content: (
+      <p
+        style={{
+          margin: 0,
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: 'clamp(1.1rem, 1.65vw, 1.55rem)',
+          fontWeight: 300,
+          lineHeight: 1.55,
+          letterSpacing: '0.02em',
+          color: '#f4f4f4',
+          borderLeft: '3px solid #e0b868',
+          paddingLeft: '1.3rem',
+        }}
+      >
+        legandola piuttosto al gioco popolare del{' '}
+        <span
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: 'italic',
+            fontWeight: 600,
+            color: '#e0b868',
+          }}
+        >
+          pallone elastico
+        </span>
+        ...
+      </p>
+    ),
+  },
+
+  // --- NUOVA SCENA 2: PALLA ELASTICA CHE ENTRA DA SX E RIMBALZA SULLA FRASE ---
+  {
+    id: 30,
+    type: 'image',
+    src: '/immagini/pallaScena2.png',
+    scrollTimes: [0.58, 0.60, 0.615, 0.625, 0.64, 0.65, 0.66, 0.67, 0.75],
+    x: ['-18vw', '4vw', '10vw', '14vw', '20vw', '24vw', '28vw', '31vw', '33vw'],
+    y: ['-28vh', '0vh', '-16vh', '-16vh', '0vh', '-8vh', '0vh', '0vh', '-55vh'],
+    opacity: [0, 1, 1, 1, 1, 1, 1, 1, 0],
+    zIndex: 12,
+    position: {
+      bottom: '27vh',
+      left: '8vw',
+      width: 'clamp(52px, 5.5vw, 88px)',
+      pointerEvents: 'none',
+    },
+    width: 'clamp(52px, 5.5vw, 88px)',
+    customStyle: {
+      width: '100%',
+      height: 'auto',
+      display: 'block',
+      filter: 'drop-shadow(0 8px 12px rgba(0, 0, 0, 0.55))',
+      willChange: 'transform',
+    },
+  },
+
+  // --- NUOVA SCENA 3 (EX SCENA 2): ENTRA DAL BASSO SPINGENDO SU SCENA 2 ---
   {
     id: 7,
     type: 'image',
-    src: '/immagini/Scena2.jpeg', // Cambia con il nome esatto del tuo file
-    scrollTimes: [0.29, 0.39, 0.67, 0.77, 0.78],
-    x: ['100vw', '0vw', '0vw', '0vw', '0vw'],
-    y: ['0vh', '0vh', '0vh', '-100vh', '-100vh'], // Viene spinta su fuori dallo schermo
+    src: '/immagini/Scena3.jpeg',
+    scrollTimes: [0.67, 0.77, 1.00, 1.32, 1.50],
+    x: ['0vw', '0vw', '0vw', '-18vw', '-28vw'],
+    y: ['100vh', '0vh', '0vh', '0vh', '0vh'],
     opacity: [1, 1, 1, 1, 0],
-    scale: [1, 1, 1, 1.03, 1.03], // Nessuno zoom durante lo scorrimento per evitare scatti iniziali
-    zIndex: 20,
+    scale: [1, 1, 1, 1, 1],
+    zIndex: 30,
     position: {
       top: 0,
       left: 0,
@@ -242,21 +400,23 @@ const rawStoryData: ElementConfig[] = [
       objectFit: 'cover',
       filter: 'brightness(0.65) contrast(0.9) saturate(0.8)',
       willChange: 'transform',
+      borderTop: '3px solid #ffffff',
+      boxSizing: 'border-box',
     },
   },
 
-  // --- SCENA 2: TESTO CHE ESCE DA DIETRO L'UOMO A SINISTRA ---
+  // --- NUOVA SCENA 3: TESTO CHE ESCE DA DIETRO L'UOMO A SINISTRA ---
   {
     id: 9,
     type: 'text',
-    scrollTimes: [0.40, 0.45, 0.50, 0.52],
-    x: ['-12vw', '0vw', '0vw', '0vw'], // Parte nascosto dietro la sua sagoma ed esce verso destra
+    scrollTimes: [0.78, 0.85, 1.00, 1.10],
+    x: ['-12vw', '0vw', '0vw', '-18vw'],
     y: ['0vh', '0vh', '0vh', '0vh'],
     opacity: [0, 1, 1, 0],
-    zIndex: 21, // In mezzo tra Scena 2 (20) e la sagoma PNG (22)
+    zIndex: 31,
     position: {
-      top: '56vh',  // All'altezza delle spalle dell'uomo a sinistra
-      left: '18vw', // Si ferma subito alla sua destra
+      top: '60vh',
+      left: '18vw',
       width: 'clamp(240px, 30vw, 440px)',
     },
     content: (
@@ -280,49 +440,34 @@ const rawStoryData: ElementConfig[] = [
             color: '#e0b868',
           }}
         >
-          feramiù (ferravecchi)
+          feramiù
         </span>{' '}
-        e straccivendoli
+        (ferravecchi) e{' '}
+        <span
+          style={{
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: 'italic',
+            fontWeight: 600,
+            color: '#e0b868',
+          }}
+        >
+          rigattieri
+        </span>{' '}
       </p>
     ),
   },
 
-    // --- SCENA 2: SAGOMA PERSONA IN PRIMO PIANO (SOPRA AL TESTO) ---
+  // --- NUOVA SCENA 3: SAGOMA UOMO A SINISTRA IN PRIMO PIANO ---
   {
     id: 8,
     type: 'image',
-    src: '/immagini/scena2PP.png', // Cambia con il nome esatto del tuo PNG
-    scrollTimes: [0.29, 0.39, 0.67, 0.77],
-    x: ['100vw', '0vw', '0vw', '0vw'],
-    y: ['0vh', '0vh', '0vh', '-100vh'], // Viene spinta su fuori dallo schermo
-    opacity: [1, 1, 1, 1],
-    scale: [1, 1, 1, 1.03],
-    zIndex: 22, // Sta sopra a Scena 2 (20) e lascia spazio al testo in mezzo (21)
-    position: {
-      top: 0,
-      left: 0,
-      pointerEvents: 'none',
-    },
-    width: '100vw',
-    customStyle: {
-      height: '100vh',
-      objectFit: 'cover',
-      filter: 'brightness(0.65) contrast(0.9) saturate(0.8)', // Stessa luce di Scena 2 per non far vedere stacchi
-      willChange: 'transform',
-    },
-  },
-
-  // --- SCENA 2: SAGOMA UOMO A DESTRA IN PRIMO PIANO ---
-  {
-    id: 10, 
-    type: 'image',
-    src: '/immagini/scena2PPv2.png', // Cambia con il nome esatto del tuo PNG
-    scrollTimes: [0.29, 0.39, 0.67, 0.77],
-    x: ['100vw', '0vw', '0vw', '0vw'],
-    y: ['0vh', '0vh', '0vh', '-100vh'], // Viene spinta su fuori dallo schermo
-    opacity: [1, 1, 1, 1],
-    scale: [1, 1, 1, 1.03],
-    zIndex: 22, // Stesso livello dell'uomo a sinistra, sopra a Scena 2 (20) e ai testi (21)
+    src: '/immagini/scena2PP.png',
+    scrollTimes: [0.67, 0.77, 1.00, 1.32, 1.50],
+    x: ['0vw', '0vw', '0vw', '-18vw', '-28vw'],
+    y: ['100vh', '0vh', '0vh', '0vh', '0vh'],
+    opacity: [1, 1, 1, 1, 0],
+    scale: [1, 1, 1, 1, 1],
+    zIndex: 32,
     position: {
       top: 0,
       left: 0,
@@ -337,18 +482,43 @@ const rawStoryData: ElementConfig[] = [
     },
   },
 
-  // --- SCENA 2: TESTO CHE ESCE DA DIETRO L'UOMO A DESTRA ---
+  // --- NUOVA SCENA 3: SAGOMA UOMO A DESTRA IN PRIMO PIANO ---
+  {
+    id: 10,
+    type: 'image',
+    src: '/immagini/scena2PPv2.png',
+    scrollTimes: [0.67, 0.77, 1.00, 1.32, 1.50],
+    x: ['0vw', '0vw', '0vw', '-18vw', '-28vw'],
+    y: ['100vh', '0vh', '0vh', '0vh', '0vh'],
+    opacity: [1, 1, 1, 1, 0],
+    scale: [1, 1, 1, 1, 1],
+    zIndex: 32,
+    position: {
+      top: 0,
+      left: 0,
+      pointerEvents: 'none',
+    },
+    width: '100vw',
+    customStyle: {
+      height: '100vh',
+      objectFit: 'cover',
+      filter: 'brightness(0.65) contrast(0.9) saturate(0.8)',
+      willChange: 'transform',
+    },
+  },
+
+  // --- NUOVA SCENA 3: TESTO CHE ESCE DA DIETRO L'UOMO A DESTRA ---
   {
     id: 11,
     type: 'text',
-    scrollTimes: [0.53, 0.58, 0.63, 0.70], // Entra subito dopo la frase di sinistra
-    x: ['15vw', '0vw', '0vw', '0vh'],      // Parte nascosto dietro l'uomo a destra ed esce verso sinistra
+    scrollTimes: [0.89, 0.94, 1.00, 1.10],
+    x: ['15vw', '0vw', '0vw', '20vw'],
     y: ['0vh', '0vh', '0vh', '0vh'],
     opacity: [0, 1, 1, 0],
-    zIndex: 21, // In mezzo tra Scena 2 (20) e la sagoma dell'uomo a destra (22)
+    zIndex: 31,
     position: {
-      top: '62vh',   // All'altezza delle spalle dell'uomo a destra
-      right: '28vw', // Aumenta per spostarlo più verso sinistra, diminuisci per avvicinarlo a lui
+      top: '60vh',
+      right: '28vw',
       width: 'clamp(240px, 30vw, 440px)',
       textAlign: 'right',
     },
@@ -364,7 +534,112 @@ const rawStoryData: ElementConfig[] = [
           textShadow: '0 4px 18px rgba(0, 0, 0, 0.9)',
         }}
       >
-        I{' '}
+        che vendevano a chi non poteva permettersi il nuovo
+      </p>
+    ),
+  },
+
+  // --- SCENA 3: IMMAGINE RITAGLIATA GRANDE CHE ENTRA DAL BORDO DESTRO ---
+  {
+    id: 14,
+    type: 'image',
+    src: '/immagini/ritaglioScena3.png',
+    scrollTimes: [0.78, 0.85, 1.125, 1.135],
+    x: ['35vw', '0vw', '0vw', '0vw'],
+    y: ['0vh', '0vh', '0vh', '0vh'],
+    opacity: [1, 1, 1, 0],
+    zIndex: 33,
+    position: {
+      bottom: 0,
+      right: 0,
+    },
+    width: '90vw',
+    customStyle: {
+      maxWidth: 'none',
+      height: 'auto',
+      objectFit: 'contain',
+      filter: 'drop-shadow(0 12px 28px rgba(0, 0, 0, 0.65))',
+      willChange: 'transform',
+    },
+  },
+];
+
+// Posizione condivisa da tutti i 4 pezzi del banchetto (così combaciano sempre al millimetro)
+const banchettoPosition: React.CSSProperties = {
+  left: '4vw',
+  bottom: '10vh',
+  width: 'clamp(300px, 44vw, 640px)',
+  pointerEvents: 'none',
+};
+
+// Stile Hollow più leggero e trasparente
+const hollowFill = 'rgba(255, 255, 255, 0.10)';
+const hollowFillStrong = 'rgba(255, 255, 255, 0.18)';
+const hollowStroke = 'rgba(255, 255, 255, 0.65)';
+const hollowStrokeWidth = 0.9;
+
+const atto2Data: ElementConfig[] = [
+  // --- COLONNA VERTICALE CON VIDEO (LARGA 40vw) ---
+  {
+    id: 17,
+    type: 'video',
+    src: '/immagini/VideoScena4.mp4',
+    scrollTimes: [0.25, 0.30, 0.325, 0.375],
+    x: ['100vw', '44vw', '16vw', '-40vw'],
+    y: ['0vh', '0vh', '0vh', '0vh'],
+    opacity: [1, 1, 1, 1],
+    zIndex: 40,
+    position: {
+      top: 0,
+      left: 0,
+    },
+    width: '40vw',
+    customStyle: {
+      height: '100vh',
+      objectFit: 'cover',
+      borderLeft: '2px solid rgba(255, 255, 255, 0.9)',
+      borderRight: '2px solid rgba(255, 255, 255, 0.9)',
+      boxSizing: 'border-box',
+      willChange: 'transform',
+    },
+  },
+
+  // --- FRASE INCOLLATA IN BASSO ALLA COLONNA VIDEO ---
+  {
+    id: 26,
+    type: 'text',
+    scrollTimes: [0.25, 0.30, 0.325, 0.375],
+    x: ['100vw', '44vw', '16vw', '-40vw'],
+    y: ['0vh', '0vh', '0vh', '0vh'],
+    opacity: [1, 1, 1, 1],
+    zIndex: 41,
+    position: {
+      bottom: 0,
+      left: 0,
+      width: '40vw',
+      pointerEvents: 'none',
+    },
+    customStyle: {
+      width: '100%',
+      boxSizing: 'border-box',
+      padding: '4.5rem 2.2rem 12rem 2.2rem',
+      background:
+        'linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%)',
+    },
+    content: (
+      <p
+        style={{
+          margin: 0,
+          textAlign: 'center',
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: 'clamp(0.98rem, 1.15vw, 1.25rem)',
+          fontWeight: 300,
+          lineHeight: 1.5,
+          letterSpacing: '0.03em',
+          color: '#f4f4f4',
+        }}
+      >
+        E la ricerca dell&apos;
         <span
           style={{
             fontFamily: "'Playfair Display', serif",
@@ -373,13 +648,313 @@ const rawStoryData: ElementConfig[] = [
             color: '#e0b868',
           }}
         >
-          rigattieri
+          affare
         </span>{' '}
-        vendevano a chi non poteva permettersi il nuovo
+        accendeva gli animi dei torinesi.
       </p>
     ),
   },
 
+  // --- SCENA 4.5 (DE AMICIS): SFONDO REGISTRO CONTABILE (SCOPERTO DALLA COLONNA VIDEO) ---
+  {
+    id: 31,
+    type: 'text',
+    scrollTimes: [0.25, 0.375, 0.52, 0.56],
+    x: ['100vw', '0vw', '0vw', '0vw'],
+    y: ['0vh', '0vh', '0vh', '0vh'],
+    opacity: [1, 1, 1, 0],
+    zIndex: 35,
+    position: {
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '100vh',
+      pointerEvents: 'none',
+    },
+    customStyle: {
+      width: '100vw',
+      height: '100vh',
+      backgroundColor: '#0a0a0a',
+      backgroundImage: `
+        linear-gradient(90deg, transparent 7.5vw, rgba(224, 184, 104, 0.16) 7.5vw, rgba(224, 184, 104, 0.16) calc(7.5vw + 1px), transparent calc(7.5vw + 1px)),
+        linear-gradient(90deg, transparent 92.5vw, rgba(224, 184, 104, 0.12) 92.5vw, rgba(224, 184, 104, 0.12) calc(92.5vw + 1px), transparent calc(92.5vw + 1px)),
+        repeating-linear-gradient(to bottom, transparent 0px, transparent 39px, rgba(255, 255, 255, 0.045) 39px, rgba(255, 255, 255, 0.045) 40px)
+      `,
+      position: 'relative',
+      overflow: 'hidden',
+      willChange: 'transform',
+    },
+    content: (
+      <div
+        style={{
+          position: 'absolute',
+          top: '3.2vh',
+          left: '9vw',
+          right: '9vw',
+          display: 'flex',
+          justifyContent: 'space-between',
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: '0.72rem',
+          letterSpacing: '0.24em',
+          textTransform: 'uppercase',
+          color: 'rgba(224, 184, 104, 0.45)',
+          textShadow: 'none',
+        }}
+      >
+        <span>Registro d&apos;inventario — Borgo Dora</span>
+        <span>Anno 1911 · Foglio n. ???</span>
+      </div>
+    ),
+  },
+
+  // --- SCENA 4.5: PIANO SFONDO — VOCI D'INVENTARIO LONTANE E SFOCATE (LENTE) ---
+  {
+    id: 32,
+    type: 'text',
+    scrollTimes: [0.33, 0.38, 0.52, 0.56],
+    x: ['0vw', '0vw', '0vw', '0vw'],
+    y: ['14vh', '4vh', '-20vh', '-28vh'],
+    opacity: [0, 0.32, 0.32, 0],
+    zIndex: 36,
+    position: {
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '120vh',
+      pointerEvents: 'none',
+    },
+    customStyle: {
+      width: '100%',
+      height: '100%',
+      filter: 'blur(1.3px)',
+      willChange: 'transform',
+    },
+    content: (
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: 'clamp(0.75rem, 0.95vw, 0.9rem)',
+          fontWeight: 300,
+          letterSpacing: '0.06em',
+          color: 'rgba(244, 244, 244, 0.7)',
+          textShadow: 'none',
+        }}
+      >
+        <div style={{ position: 'absolute', top: '12vh', left: '10vw' }}>N. 014 — Sei bottoni d&apos;ottone, spaiati</div>
+        <div style={{ position: 'absolute', top: '18vh', right: '11vw' }}>N. 019 — Lume a petrolio senza vetro</div>
+        <div style={{ position: 'absolute', top: '31vh', left: '14vw', textDecoration: 'line-through' }}>N. 027 — Cornice ovale vuota, tarlata</div>
+        <div style={{ position: 'absolute', top: '38vh', right: '14vw' }}>N. 034 — Stivale sinistro, suola chiodata</div>
+        <div style={{ position: 'absolute', top: '52vh', left: '9vw' }}>N. 042 — Tavolo non databile</div>
+        <div style={{ position: 'absolute', top: '61vh', right: '10vw', textDecoration: 'line-through' }}>N. 058 — Sette chiavi senza serratura</div>
+        <div style={{ position: 'absolute', top: '74vh', left: '16vw' }}>N. 063 — Oggetto metallico non identificato</div>
+        <div style={{ position: 'absolute', top: '82vh', right: '15vw' }}>N. 071 — Maniglia d&apos;ottone, vite mancante</div>
+        <div style={{ position: 'absolute', top: '94vh', left: '11vw' }}>N. 084 — Bilancia a piatti, manca un peso</div>
+        <div style={{ position: 'absolute', top: '103vh', right: '12vw' }}>N. 092 — Specchio incrinato, cornice dorata</div>
+      </div>
+    ),
+  },
+
+  // --- SCENA 4.5: PIANO INTERMEDIO — VOCI NITIDE E CORREZIONI (VELOCITÀ MEDIA) ---
+  {
+    id: 33,
+    type: 'text',
+    scrollTimes: [0.34, 0.39, 0.52, 0.56],
+    x: ['0vw', '0vw', '-2.5vw', '-4vw'],
+    y: ['24vh', '6vh', '-38vh', '-52vh'],
+    opacity: [0, 0.62, 0.62, 0],
+    zIndex: 37,
+    position: {
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '130vh',
+      pointerEvents: 'none',
+    },
+    customStyle: {
+      width: '100%',
+      height: '100%',
+      willChange: 'transform',
+    },
+    content: (
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          fontFamily: "'Montserrat', sans-serif",
+          fontSize: 'clamp(0.85rem, 1.15vw, 1.05rem)',
+          fontWeight: 300,
+          letterSpacing: '0.04em',
+          color: 'rgba(244, 244, 244, 0.85)',
+          textShadow: 'none',
+        }}
+      >
+        <div style={{ position: 'absolute', top: '15vh', left: '10vw' }}>
+          <span style={{ color: '#e0b868', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>n. 108</span>{' '}
+          — Caffettiera senza manico
+        </div>
+        <div style={{ position: 'absolute', top: '23vh', right: '10vw', textAlign: 'right' }}>
+          <span style={{ textDecoration: 'line-through', opacity: 0.65 }}>n. 115 — Occhiali da vista (una sola lente)</span>{' '}
+          <span style={{ color: '#e0b868', fontStyle: 'italic', fontSize: '0.85em' }}>non catalogabile</span>
+        </div>
+        <div style={{ position: 'absolute', top: '46vh', left: '9vw' }}>
+          <span style={{ color: '#e0b868', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>n. 147</span>{' '}
+          — Orologio da tasca fermo alle 4:10
+        </div>
+        <div style={{ position: 'absolute', top: '57vh', right: '9vw', textAlign: 'right' }}>
+          <span style={{ color: '#e0b868', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>n. 162</span>{' '}
+          — Ingranaggi di pendola, origine ignota
+        </div>
+        <div style={{ position: 'absolute', top: '76vh', left: '11vw' }}>
+          <span style={{ textDecoration: 'line-through', opacity: 0.65 }}>n. 189 — Due cerniere, tre fibbie, un tappo</span>{' '}
+          <span style={{ color: '#e0b868', fontStyle: 'italic', fontSize: '0.85em' }}>avanzi</span>
+        </div>
+        <div style={{ position: 'absolute', top: '89vh', right: '11vw', textAlign: 'right' }}>
+          <span style={{ color: '#e0b868', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>n. 204</span>{' '}
+          — Spartito senza finale
+        </div>
+        <div style={{ position: 'absolute', top: '108vh', left: '13vw' }}>
+          <span style={{ color: '#e0b868', fontFamily: "'Playfair Display', serif", fontStyle: 'italic' }}>n. 231</span>{' '}
+          — Tre volumi senza copertina
+        </div>
+      </div>
+    ),
+  },
+
+  // --- SCENA 4.5: CITAZIONE CENTRALE DI EDMONDO DE AMICIS (FERMA E NITIDA) ---
+  {
+    id: 35,
+    type: 'text',
+    scrollTimes: [0.36, 0.40, 0.51, 0.55],
+    x: ['0vw', '0vw', '0vw', '0vw'],
+    y: ['4vh', '0vh', '0vh', '-4vh'],
+    opacity: [0, 1, 1, 0],
+    scale: [0.97, 1, 1, 1.02],
+    zIndex: 38,
+    position: {
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '100vh',
+      display: 'flex',
+      alignItems: 'center',
+      justifyContent: 'center',
+      pointerEvents: 'none',
+    },
+    customStyle: {
+      width: 'clamp(310px, 62vw, 840px)',
+      padding: '3rem 3.5rem',
+      textAlign: 'center',
+      background: 'radial-gradient(ellipse at center, rgba(10, 10, 10, 0.94) 42%, rgba(10, 10, 10, 0.65) 72%, transparent 100%)',
+      willChange: 'transform, opacity',
+    },
+    content: (
+      <div>
+        <div
+          style={{
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'center',
+            gap: '1rem',
+            marginBottom: '1.8rem',
+            fontFamily: "'Montserrat', sans-serif",
+            fontSize: 'clamp(0.75rem, 0.95vw, 0.9rem)',
+            fontWeight: 400,
+            letterSpacing: '0.28em',
+            textTransform: 'uppercase',
+            color: '#e0b868',
+          }}
+        >
+          <span style={{ width: '36px', height: '1px', backgroundColor: 'rgba(224, 184, 104, 0.6)' }} />
+          <span>Edmondo De Amicis · 1911</span>
+          <span style={{ width: '36px', height: '1px', backgroundColor: 'rgba(224, 184, 104, 0.6)' }} />
+        </div>
+
+        <blockquote
+          style={{
+            margin: 0,
+            fontFamily: "'Playfair Display', serif",
+            fontStyle: 'italic',
+            fontSize: 'clamp(1.65rem, 3.1vw, 2.85rem)',
+            fontWeight: 400,
+            lineHeight: 1.4,
+            letterSpacing: '0.01em',
+            color: '#f4f4f4',
+          }}
+        >
+          «È una tale{' '}
+          <span style={{ color: '#e0b868', fontWeight: 600 }}>
+            confusione di cose e d&apos;avanzi di cose
+          </span>{' '}
+          da far impazzire il disgraziato che ne dovesse far l&apos;inventario.»
+        </blockquote>
+
+        <div
+          style={{
+            marginTop: '1.9rem',
+            fontFamily: "'Montserrat', sans-serif",
+            fontSize: '0.78rem',
+            fontWeight: 300,
+            letterSpacing: '0.18em',
+            textTransform: 'uppercase',
+            color: 'rgba(244, 244, 244, 0.45)',
+          }}
+        >
+          — inventario interrotto —
+        </div>
+      </div>
+    ),
+  },
+
+  // --- SCENA 4.5: PIANO PRIMO PIANO ESTREMO — FRAMMENTI GIGANTI VELOCI ---
+  {
+    id: 34,
+    type: 'text',
+    scrollTimes: [0.35, 0.40, 0.52, 0.56],
+    x: ['0vw', '0vw', '2vw', '3vw'],
+    y: ['50vh', '12vh', '-78vh', '-108vh'],
+    opacity: [0, 1, 1, 0],
+    zIndex: 39,
+    position: {
+      top: 0,
+      left: 0,
+      width: '100vw',
+      height: '160vh',
+      pointerEvents: 'none',
+    },
+    customStyle: {
+      width: '100%',
+      height: '100%',
+      filter: 'blur(2.2px)',
+      willChange: 'transform',
+    },
+    content: (
+      <div
+        style={{
+          position: 'relative',
+          width: '100%',
+          height: '100%',
+          fontFamily: "'Playfair Display', serif",
+          fontStyle: 'italic',
+          fontSize: 'clamp(3.2rem, 7.2vw, 6.8rem)',
+          fontWeight: 600,
+          color: 'rgba(244, 244, 244, 0.08)',
+          whiteSpace: 'nowrap',
+          textShadow: 'none',
+        }}
+      >
+        <div style={{ position: 'absolute', top: '22vh', left: '-4vw' }}>n. 418 — avanzi</div>
+        <div style={{ position: 'absolute', top: '68vh', right: '-3vw', color: 'rgba(224, 184, 104, 0.09)' }}>illeggibile</div>
+        <div style={{ position: 'absolute', top: '118vh', left: '12vw' }}>senza nome</div>
+      </div>
+    ),
+  },
+];
+
+export const scena3Congelata: ElementConfig[] = [
   // --- SCENA 3: SALE DAL BASSO CON LINEA BIANCA DI SEPARAZIONE ---
   {
     id: 12,
@@ -387,7 +962,7 @@ const rawStoryData: ElementConfig[] = [
     src: '/immagini/Scena3.jpg',
     scrollTimes: [0.67, 0.77, 0.90, 1.40],
     x: ['0vw', '0vw', '0vw', '-35vw'],
-    y: ['100vh', '0vh', '0vh', '0vh'], // Sale incollata a Scena 2
+    y: ['100vh', '0vh', '0vh', '0vh'],
     opacity: [1, 1, 1, 0],
     zIndex: 25,
     position: {
@@ -398,19 +973,19 @@ const rawStoryData: ElementConfig[] = [
     customStyle: {
       height: '100vh',
       objectFit: 'cover',
-      borderTop: '2px solid rgba(255, 255, 255, 1)', // Linea bianca sottilissima
+      borderTop: '2px solid rgba(255, 255, 255, 1)',
       boxSizing: 'border-box',
       filter: 'brightness(0.65) contrast(0.9) saturate(0.8)',
       willChange: 'transform',
     },
   },
 
-// --- SCENA 3: TESTO IN ALTO A SINISTRA ---
+  // --- SCENA 3: TESTO IN ALTO A SINISTRA ---
   {
     id: 13,
     type: 'text',
     scrollTimes: [0.78, 0.83, 0.90, 1.40],
-    x: ['0vw', '0vw', '0vw', '-60vw'], // Scorre via a sinistra insieme allo sfondo
+    x: ['0vw', '0vw', '0vw', '-60vw'],
     y: ['8vh', '0vh', '0vh', '0vh'],
     opacity: [0, 1, 1, 0],
     zIndex: 26,
@@ -456,7 +1031,7 @@ const rawStoryData: ElementConfig[] = [
     type: 'image',
     src: '/immagini/ritaglioScena3.png',
     scrollTimes: [0.78, 0.85, 0.90, 1.40],
-    x: ['100vw', '0vw', '0vw', '-60vw'], // Scorre via a sinistra insieme allo sfondo
+    x: ['100vw', '0vw', '0vw', '-60vw'],
     y: ['0vh', '0vh', '0vh', '0vh'],
     opacity: [1, 1, 1, 0],
     zIndex: 26,
@@ -480,7 +1055,7 @@ const rawStoryData: ElementConfig[] = [
     type: 'image',
     src: '/immagini/ritaglioScena3v2.png',
     scrollTimes: [0.78, 0.85, 0.90, 1.40],
-    x: ['-100vw', '0vw', '0vw', '-60vw'], // Scorre via a sinistra insieme allo sfondo
+    x: ['-100vw', '0vw', '0vw', '-60vw'],
     y: ['0vh', '0vh', '0vh', '0vh'],
     opacity: [1, 1, 1, 0],
     zIndex: 27,
@@ -499,115 +1074,24 @@ const rawStoryData: ElementConfig[] = [
   },
 ];
 
-// Posizione condivisa da tutti i 4 pezzi del banchetto (così combaciano sempre al millimetro)
-// Banchetto spostato a sinistra
-const banchettoPosition: React.CSSProperties = {
-  left: '4vw',
-  bottom: '10vh',
-  width: 'clamp(300px, 44vw, 640px)',
-  pointerEvents: 'none',
-};
-
-// Stile Hollow più leggero e trasparente
-const hollowFill = 'rgba(255, 255, 255, 0.10)';
-const hollowFillStrong = 'rgba(255, 255, 255, 0.18)';
-const hollowStroke = 'rgba(255, 255, 255, 0.65)';
-const hollowStrokeWidth = 0.9;
-
-const atto2Data: ElementConfig[] = [
-  // --- COLONNA VERTICALE CON VIDEO (LARGA 40vw) ---
-  {
-    id: 17,
-    type: 'video',
-    src: '/immagini/VideoScena4.mp4', // <-- Cambia con il nome del tuo video
-    scrollTimes: [0.225, 0.275, 0.30, 0.35],
-    x: ['100vw', '44vw', '16vw', '-40vw'], // Movimento lineare perfetto agganciato a Scena 3
-    y: ['0vh', '0vh', '0vh', '0vh'],
-    opacity: [1, 1, 1, 1],
-    zIndex: 30,
-    position: {
-      top: 0,
-      left: 0,
-    },
-    width: '40vw',
-    customStyle: {
-      height: '100vh',
-      objectFit: 'cover',
-      borderLeft: '2px solid rgba(255, 255, 255, 0.9)',
-      borderRight: '2px solid rgba(255, 255, 255, 0.9)',
-      boxSizing: 'border-box',
-      willChange: 'transform',
-    },
-  },
-
-  // --- FRASE INCOLLATA IN BASSO ALLA COLONNA VIDEO ---
-  {
-    id: 26,
-    type: 'text',
-    scrollTimes: [0.225, 0.275, 0.30, 0.35],
-    x: ['100vw', '44vw', '16vw', '-40vw'],
-    y: ['0vh', '0vh', '0vh', '0vh'],
-    opacity: [1, 1, 1, 1],
-    zIndex: 31,
-    position: {
-      bottom: 0,
-      left: 0,
-      width: '40vw',
-      pointerEvents: 'none',
-    },
-    customStyle: {
-      width: '100%',
-      boxSizing: 'border-box',
-      padding: '4.5rem 2.2rem 12rem 2.2rem',
-      background:
-        'linear-gradient(to top, rgba(0, 0, 0, 0.88) 0%, rgba(0, 0, 0, 0.45) 60%, transparent 100%)',
-    },
-    content: (
-      <p
-        style={{
-          margin: 0,
-          textAlign: 'center',
-          fontFamily: "'Montserrat', sans-serif",
-          fontSize: 'clamp(0.98rem, 1.15vw, 1.25rem)',
-          fontWeight: 300,
-          lineHeight: 1.5,
-          letterSpacing: '0.03em',
-          color: '#f4f4f4',
-        }}
-      >
-        E la ricerca dell&apos;
-        <span
-          style={{
-            fontFamily: "'Playfair Display', serif",
-            fontStyle: 'italic',
-            fontWeight: 600,
-            color: '#e0b868',
-          }}
-        >
-          affare
-        </span>{' '}
-        accendeva gli animi dei torinesi.
-      </p>
-    ),
-  },
-
+export const scena5Congelata: ElementConfig[] = [
   // --- SCENA 5: FOTO CHE SCORRE IN PARALLASSE DIETRO ALLA COLONNA ---
   {
     id: 18,
     type: 'image',
-    src: '/immagini/Scena5.jpg', // <-- Sostituisci con il nome esatto della tua foto
+    src: '/immagini/Scena5.jpg',
     scrollTimes: [0.225, 0.35, 0.45, 0.50],
-    x: ['100vw', '0vw', '0vw', '0vw'], // Si muove più lenta della colonna (100vw vs 140vw)
+    x: ['100vw', '0vw', '0vw', '0vw'],
     y: ['0vh', '0vh', '0vh', '0vh'],
     opacity: [1, 1, 1, 1],
-    scale: [1.08, 1.08, 1, 1, 1],            // Leggero zoom-out mentre entra per accentuare la profondità
-    zIndex: 29,                        // Dietro alla colonna (30) e davanti a Scena 3 (25-27)
+    scale: [1.08, 1.08, 1, 1],
+    zIndex: 29,
     position: {
       top: 0,
       left: 0,
       width: '100vw',
       height: '100vh',
-      transformOrigin: 'left center'
+      transformOrigin: 'left center',
     },
     width: '100vw',
     customStyle: {
@@ -620,17 +1104,6 @@ const atto2Data: ElementConfig[] = [
       willChange: 'transform',
     },
   },
-];
-
-// Fattore di scala: 4 = le scene di rawStoryData occupano 1/4 dello scroll (da 0 a 0.25)
-const DIVISORE_ATTO_1 = 4;
-
-export const storyData: ElementConfig[] = [
-  ...rawStoryData.map((item) => ({
-    ...item,
-    scrollTimes: item.scrollTimes.map((t) => t / DIVISORE_ATTO_1),
-  })),
-  ...atto2Data,
 
   // --- SCENA 5: BANCHETTO LIVELLO 1 (GAMBE E CASSETTE — SALE VELOCE DAL BASSO) ---
   {
@@ -935,4 +1408,15 @@ export const storyData: ElementConfig[] = [
       </div>
     ),
   },
+];
+
+// Fattore di scala: 4 = le scene di rawStoryData occupano 1/4 dello scroll (da 0 a 0.25)
+const DIVISORE_ATTO_1 = 4;
+
+export const storyData: ElementConfig[] = [
+  ...rawStoryData.map((item) => ({
+    ...item,
+    scrollTimes: item.scrollTimes.map((t) => t / DIVISORE_ATTO_1),
+  })),
+  ...atto2Data,
 ];
